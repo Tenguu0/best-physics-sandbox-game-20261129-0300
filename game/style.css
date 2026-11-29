@@ -1,0 +1,20 @@
+/* Gravity Yard — page chrome around the canvas. The game itself draws on canvas. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #1a2436;
+  color: #eef2f8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#game-wrap { max-width: 1280px; margin: 0 auto; padding: 0 0 24px; }
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  background: #8ec9ee;
+}
+#game-help { padding: 16px 20px; }
+#game-help h1 { margin: 0 0 8px; font-size: 22px; color: #ffd94d; }
+#game-help p { margin: 6px 0; line-height: 1.5; font-size: 15px; }
+#game-help strong { color: #ffd94d; }

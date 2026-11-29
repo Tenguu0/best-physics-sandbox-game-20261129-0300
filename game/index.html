@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-wrap">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+  <section id="game-help">
+    <h1>Gravity Yard — a physics sandbox</h1>
+    <p>Build with beams, crates, balls, wheels, ropes, springs and anchors. Bridge the gap,
+    raise a tower, or launch a cart into the canyon — then blow it up and build it better.</p>
+    <p><strong>Mouse:</strong> click to place a part, drag with Grab (G), right-click to delete.
+    <strong>Keys:</strong> 1–7 parts, R rotate, Space pause, C clear, V gravity, W wind, X boom,
+    F free build, B bridge challenge, T tower challenge, Enter rolls the test ball.</p>
+    <p>Score, stability, FPS and part count live in the top bar. No network, no accounts —
+    the whole game runs from these files.</p>
+  </section>
+</main>
+<script src="src/physics-engine.js"></script>
+<script src="src/parts-toolbar.js"></script>
+<script src="src/collapse-goals.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/input-controls.js"></script>
+<script src="src/sound-effects.js"></script>
+<script src="src/game-main.js"></script>
+</body>
+</html>
