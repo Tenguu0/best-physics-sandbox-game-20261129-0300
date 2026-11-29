@@ -31,6 +31,19 @@ cd game && python3 -m http.server 8080
 The HUD shows FPS, part count, score, best height and a live stability meter (100% = calm,
 dropping fast when beams strain and snap). A snapped beam costs 25 points in challenge modes.
 
+## Play-test notes
+
+Verified in headless Chromium (1280×800) on 29 Nov 2026, all four demo scenes
+(`?demo=build|collapse|vehicle|result`, frozen for the screenshots):
+
+- The bridge demo spans the canyon on two fixed anchors; the tower demo topples
+  after its top beam snaps (−25 pts, Stability meter drops); the vehicle demo
+  launches a two-wheel cart clean over the gap; the result demo shows the
+  finished bridge with the test ball safe on the far cliff, Score 620.
+- `node --check` passes on every game script; the page loads with no console
+  errors; `MAKEFUN_OUTPUT_DIR=out node main.ts` run twice writes byte-identical
+  output (dossier.json 797,550 bytes, 4 screenshots, 9 game files, 44 KiB).
+
 ## How it works (source outline)
 
 | File | One job |
