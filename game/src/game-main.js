@@ -141,26 +141,34 @@ class GravityYardGame {
       placePart(e, 'anchor', 1080, 600, 0);
       placePart(e, 'spring', 1080, 600, 0.4);
       this.runSteps(12);
-      this.goals.message = 'BRIDGE THE GAP — 3 beams placed • Score 120 • Stability 88%';
+      this.goals.message = 'BRIDGE THE GAP — 3 beams placed • Score 120 • Stability ' + this.goals.stability() + '%';
       this.goals.messageTimer = 99999;
     } else if (name === 'collapse') {
       this.goals.setMode('tower');
       this.goals.score = 210;
-      // A tall crate-and-beam tower, already leaning: snap one beam, let it fall.
-      placePart(e, 'box', 300, GROUND_Y - 34, 0);
-      placePart(e, 'box', 300, GROUND_Y - 102, 0);
-      placePart(e, 'box', 300, GROUND_Y - 170, 0);
-      const beamMade = placePart(e, 'beam', 300, GROUND_Y - 220, 0.15);
-      placePart(e, 'box', 368, GROUND_Y - 34, 0);
-      placePart(e, 'box', 368, GROUND_Y - 102, 0);
-      placePart(e, 'ball', 300, 380, 0);
-      placePart(e, 'ball', 420, 300, 0);
-      placePart(e, 'wheel', 520, 500, 0);
-      // Break the tower's top beam so the collapse is visibly under way,
-      // and shove the top crate sideways so the tower actually topples.
+      // A tall 2-wide, 5-high crate wall with a cap box + beam on top
+      // (top ~430px above the ground), already shearing: snap the cap
+      // beam and shove the upper block sideways so the top topples while
+      // the base still stands. Frozen early (14 steps) so the crates are
+      // visibly mid-air, leaning and scattered — not yet a pile on the floor.
+      const colX = [300, 368];
+      const rowY = [676, 608, 540, 472, 404];
+      for (const y of rowY) for (const x of colX) placePart(e, 'box', x, y, 0);
+      placePart(e, 'box', 334, 336, 0);
+      const beamMade = placePart(e, 'beam', 334, 288, 0.15);
+      placePart(e, 'ball', 170, 300, 0);
+      placePart(e, 'ball', 520, 380, 0);
+      placePart(e, 'wheel', 560, 500, 0);
+      // Break the tower's cap beam so the collapse is visibly under way,
+      // and shove only the upper block (y < 540) sideways so the top
+      // shears off while the base stays standing.
       if (beamMade && beamMade.constraint) beamMade.constraint.broken = true;
-      for (const p of e.particles) if (p.y < 600 && !p.fixed) p.px -= 4;
-      this.runSteps(26);
+      for (const p of e.particles) if (p.y < 540 && !p.fixed) p.px -= 7;
+      for (const b of e.balls) if (b.p.x < 300) b.p.px -= 10;
+      this.runSteps(14);
+      // The tall tower trips the tower win line during the fall; this scene
+      // is a collapse, not a win, so restore the playing state + banner.
+      this.goals.status = 'playing';
       this.goals.score = 185;
       this.goals.message = 'CRACK! A beam snapped — the tower is coming down!  −25 pts';
       this.goals.messageTimer = 99999;
@@ -207,7 +215,7 @@ class GravityYardGame {
       placePart(e, 'ball', 900, GROUND_Y - 20, 0);
       placePart(e, 'wheel', 1000, GROUND_Y - 24, 0);
       this.runSteps(12);
-      this.goals.message = '★ BRIDGE HOLDS! Ball crossed — Score 620 • Stability 94% ★';
+      this.goals.message = '★ BRIDGE HOLDS! Ball crossed — Score 620 • Stability ' + this.goals.stability() + '% ★';
       this.goals.messageTimer = 99999;
     }
   }

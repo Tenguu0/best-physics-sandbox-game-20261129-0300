@@ -4,4 +4,18 @@
 - Kit: ~/workspace/makefun/best-physics-sandbox-game-20261129-0300-kit/
 - Blind rounds: next round cutoff 2026-11-29T09:00:00Z = 16:00 WIB — aim to have build done by ~13:00-14:00 WIB so parent can bundle + preview + submit before then.
 - 29 Nov 10:00 WIB: window OPEN. Builder spawned by coordinator (agent 5835d3c3). Build + grade only; NO bundle/submit (parent does that). Target done ~13:00-14:00 WIB (blind round cutoff 16:00 WIB).
-- Repo (planned): https://github.com/Tenguu0/best-physics-sandbox-game-20261129-0300
+- Repo: https://github.com/Tenguu0/best-physics-sandbox-game-20261129-0300
+- BUILD DONE 29 Nov ~11:05 WIB (10:05 UTC): "Gravity Yard" — original Verlet physics sandbox.
+  - Commit: 5549f7e081b9b519ec22e7e95f03d0be67140984 (main). 2 commits: game + README revision.
+  - Homepage set to https://make.fun/c/best-physics-sandbox-game-20261129-0300. LICENSE MIT + SPDX line. README has 3 live make.fun badges, revised in a 2nd message.
+  - game/: index.html + style.css + 7 src files (physics-engine, parts-toolbar, collapse-goals, renderer, input-controls, sound-effects, game-main), 9 files, 44 KiB. 7 parts (beam/box/ball/wheel/rope/spring/anchor), Bridge + Tower challenges, score/stability/FPS/part-count HUD, pause/clear, gravity toggle, wind, boom tool, WebAudio bleeps. No network/eval/cookie/service-worker refs. All scripts node --check OK, page loads with no console errors (headless Chromium).
+  - Screenshots (real renders, headless Chromium, ?demo= + freeze=1): 1-bridge-build.png 150,152 B, 2-tower-collapse.png 134,578 B, 3-vehicle-flight.png 136,801 B, 4-bridge-complete.png 141,423 B — all 1280x800 PNG, under 256 KiB. Cover reviewed: FPS 60, Parts 78, Score 120, Stability 100%.
+  - main.ts (written by hand): MAKEFUN_OUTPUT_DIR=out node main.ts run TWICE → byte-identical (diff -r clean). dossier.json 797,550 B (< 1.5 MiB), 4 images, game/ 9 files.
+  - Kit check NOT run: needs --transcripts bundle, which the parent attaches at bundle time. Local verifications above stand in; do not claim a kit-check pass.
+  - No entry cost found anywhere (free bounty, no requires_tool, no entry_fee). No keypair/credential touched.
+- NEXT (parent): bundle + user preview + submit before 16:00 WIB round cutoff.
+- REVISION 29 Nov ~10:10 WIB (reviser; fixes coordinator grade on shot 2 + banner/HUD mismatch on shots 1/4):
+  - Shot 2 re-staged in game/src/game-main.js (?demo=collapse only): tower rebuilt as a 2-wide x 5-high crate wall + cap box + cap beam (top ~430px above ground, Best height 203px -> 407px), cap beam snapped, upper block (y<540) shoved sideways, frozen after 14 steps (was 26) so the top is visibly mid-topple — upper block sheared right, two crates tumbling mid-air at the hinge, base still standing, "CRACK!" banner visible. Tall tower trips the tower win line mid-fall, so the demo resets status to 'playing' (banner stays dark, not green). Retaken as a real render (Playwright headless Chromium, ?demo=collapse&freeze=1, 1280x800, no PNG edits). Visually inspected: collapse reads clearly at a glance.
+  - Shots 1/4 banner fix (same file, trivial): demo banners now read the live stability value (goals.stability()) instead of hardcoded 88%/94% — both now say "Stability 100%", matching the HUD + stability bar. Shots 1 and 4 retaken; shot 3 untouched (vehicle demo unchanged).
+  - New screenshots: 1-bridge-build.png 89,193 B, 2-tower-collapse.png 89,757 B, 3-vehicle-flight.png 136,801 B (unchanged), 4-bridge-complete.png 84,768 B — all 1280x800 PNG, under 256 KiB. HUD on retakes: FPS 60, no console errors; collapse: Parts 114, Score 185, Best height 407px.
+  - Verified: node --check passes on all game scripts; MAKEFUN_OUTPUT_DIR=out node main.ts run TWICE -> byte-identical (diff -r clean); dossier.json 581,550 B (< 1.5 MiB). No keypair/credential touched; README badges, LICENSE, vendor/, main.ts untouched.
